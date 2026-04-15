@@ -1,0 +1,58 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Admin.master.cs" Inherits="ElectroMart.AdminMaster" %>
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+<meta charset="UTF-8" /><meta name="viewport" content="width=device-width,initial-scale=1" />
+<title><asp:ContentPlaceHolder ID="cphTitle" runat="server">Admin</asp:ContentPlaceHolder> — ElectroMart Admin</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/Assets/css/admin.css" />
+<asp:ContentPlaceHolder ID="cphHead" runat="server" />
+</head>
+<body>
+<div class="aw">
+  <aside class="sidebar" id="sidebar">
+    <div class="sb-logo"><a href="/Admin/Dashboard.aspx"><i class="fas fa-bolt" style="color:#FF6B35"></i> Electro<span>Mart</span><small style="display:block;font-size:10px;color:#6c757d;font-weight:400">Admin Panel</small></a></div>
+    <nav class="sb-nav">
+      <div class="sb-section">Main</div>
+      <a href="/Admin/Dashboard.aspx" class='<%=IsActive("Dashboard.aspx")%>'><i class="fas fa-tachometer-alt"></i> Dashboard</a>
+      <div class="sb-section">Catalog</div>
+      <a href="/Admin/Categories.aspx" class='<%=IsActive("Categories.aspx")%>'><i class="fas fa-tags"></i> Categories</a>
+      <a href="/Admin/Products.aspx" class='<%=IsActive("Products.aspx")%>'><i class="fas fa-box"></i> Products</a>
+      <div class="sb-section">Sales</div>
+      <a href="/Admin/Orders.aspx" class='<%=IsActive("Orders.aspx")%>'><i class="fas fa-shopping-bag"></i> Orders <asp:Literal ID="litPendBadge" runat="server" /></a>
+      <a href="/Admin/Coupons.aspx" class='<%=IsActive("Coupons.aspx")%>'><i class="fas fa-ticket-alt"></i> Coupons</a>
+      <div class="sb-section">Users</div>
+      <a href="/Admin/Users.aspx" class='<%=IsActive("Users.aspx")%>'><i class="fas fa-users"></i> Users</a>
+      <div class="sb-section">Reports</div>
+      <a href="/Admin/Reports.aspx" class='<%=IsActive("Reports.aspx")%>'><i class="fas fa-chart-bar"></i> Reports</a>
+    </nav>
+    <div class="sb-foot">
+      <a href="/Default.aspx" target="_blank" class="mb-2 d-block"><i class="fas fa-external-link-alt me-2"></i>View Site</a>
+      <a href="/Admin/Logout.aspx"><i class="fas fa-sign-out-alt me-2"></i>Logout</a>
+    </div>
+  </aside>
+  <div class="ac">
+    <header class="topbar">
+      <div class="d-flex align-items-center gap-3">
+        <button class="btn-tog" id="sidebarTog"><i class="fas fa-bars"></i></button>
+        <span class="topbar-title"><asp:ContentPlaceHolder ID="cphPageTitle" runat="server">Dashboard</asp:ContentPlaceHolder></span>
+      </div>
+      <div class="d-flex align-items-center gap-3">
+        <span style="font-size:13px;color:#6c757d"><asp:Literal ID="litAName" runat="server" /></span>
+        <div class="av"><asp:Literal ID="litAInit" runat="server" /></div>
+      </div>
+    </header>
+    <main class="a-body">
+      <asp:ContentPlaceHolder ID="cphAdmin" runat="server" />
+    </main>
+  </div>
+</div>
+<div id="toast-wrap" class="toast-wrap"></div>
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="/Assets/js/app.js"></script>
+<asp:ContentPlaceHolder ID="cphScripts" runat="server" />
+</body>
+</html>

@@ -1,0 +1,142 @@
+<%@ Master Language="C#" AutoEventWireup="true" CodeBehind="Site.master.cs" Inherits="ElectroMart.SiteMaster" %>
+<!DOCTYPE html>
+<html lang="en">
+<head runat="server">
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width,initial-scale=1" />
+<title><asp:ContentPlaceHolder ID="cphTitle" runat="server">Electro Mart</asp:ContentPlaceHolder> &mdash; Electro Mart</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/css/bootstrap.min.css" />
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600;700&family=Nunito:wght@400;600;700&display=swap" rel="stylesheet" />
+<link rel="stylesheet" href="/Assets/css/style.css" />
+<asp:ContentPlaceHolder ID="cphHead" runat="server" />
+</head>
+<body>
+<form id="form1" runat="server">
+    <%-- TOP BAR --%>
+    <div class="top-bar d-none d-md-block">
+      <div class="container">
+        <div class="row">
+          <div class="col-6"><i class="fas fa-phone-alt me-1"></i>+977-01-4000000 &nbsp; <i class="fas fa-envelope me-1"></i>info@electromart.com</div>
+          <div class="col-6 text-end">
+            <asp:Panel ID="pnlGuest" runat="server">
+              <a href="/User/Login.aspx" class="me-3"><i class="fas fa-sign-in-alt me-1"></i>Login</a>
+              <a href="/User/Register.aspx"><i class="fas fa-user-plus me-1"></i>Register</a>
+            </asp:Panel>
+            <asp:Panel ID="pnlUser" runat="server" Visible="false">
+              Hello, <strong><asp:Literal ID="litName" runat="server" /></strong> &nbsp;
+              <a href="/User/Profile.aspx" class="me-3"><i class="fas fa-user me-1"></i>Account</a>
+              <a href="/User/Logout.aspx"><i class="fas fa-sign-out-alt me-1"></i>Logout</a>
+            </asp:Panel>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <%-- NAVBAR --%>
+    <nav class="em-nav navbar navbar-expand-lg" id="emNav">
+      <div class="container">
+        <a class="em-brand navbar-brand" href="/Default.aspx"><i class="fas fa-bolt bolt"></i> Electro<span class="accent">Mart</span></a>
+        <div class="d-flex d-lg-none ms-auto align-items-center gap-2">
+          <a href="/User/Cart.aspx" class="position-relative text-dark fs-5"><i class="fas fa-shopping-cart"></i><span class="cart-badge" id="cartBadgeMob"><asp:Literal ID="litCartMob" runat="server">0</asp:Literal></span></a>
+          <button class="navbar-toggler border-0" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu"><span class="navbar-toggler-icon"></span></button>
+        </div>
+        <div class="collapse navbar-collapse" id="navMenu">
+          <div class="search-box mx-auto d-none d-lg-flex">
+            <input id="searchInput" type="search" placeholder="Search products, brands..." autocomplete="off" />
+            <button onclick="window.location='/User/Search.aspx?q='+encodeURIComponent(document.getElementById('searchInput').value); return false;"><i class="fas fa-search"></i></button>
+            <div id="suggestions" class="suggestions"></div>
+          </div>
+          <ul class="navbar-nav ms-auto d-none d-lg-flex align-items-center gap-2">
+            <li><a href="/User/Wishlist.aspx" class="nav-link"><i class="fas fa-heart me-1"></i>Wishlist</a></li>
+            <li><a href="/User/Cart.aspx" class="nav-link position-relative"><i class="fas fa-shopping-cart me-1"></i>Cart<span class="cart-badge"><asp:Literal ID="litCart" runat="server">0</asp:Literal></span></a></li>
+            <li><a href="/User/Orders.aspx" class="nav-link"><i class="fas fa-box me-1"></i>Orders</a></li>
+          </ul>
+        </div>
+      </div>
+    </nav>
+
+    <%-- CATEGORY BAR --%>
+    <div class="cat-bar d-none d-lg-block">
+      <div class="container">
+        <ul>
+          <li><a href="/User/Products.aspx"><i class="fas fa-th me-1"></i>All</a></li>
+          <li><a href="/User/Products.aspx?cat=smartphones"><i class="fas fa-mobile-alt me-1"></i>Phones</a></li>
+          <li><a href="/User/Products.aspx?cat=laptops"><i class="fas fa-laptop me-1"></i>Laptops</a></li>
+          <li><a href="/User/Products.aspx?cat=audio"><i class="fas fa-headphones me-1"></i>Audio</a></li>
+          <li><a href="/User/Products.aspx?cat=cameras"><i class="fas fa-camera me-1"></i>Cameras</a></li>
+          <li><a href="/User/Products.aspx?cat=smart-home"><i class="fas fa-home me-1"></i>Smart Home</a></li>
+          <li><a href="/User/Products.aspx?cat=accessories"><i class="fas fa-plug me-1"></i>Accessories</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <%-- MAIN --%>
+    <main>
+      <asp:ContentPlaceHolder ID="cphMain" runat="server" />
+    </main>
+
+    <%-- FOOTER --%>
+    <footer class="em-footer">
+      <div class="container">
+        <div class="row">
+          <div class="col-md-4 mb-4">
+            <div class="footer-brand"><i class="fas fa-bolt"></i> ElectroMart</div>
+            <p class="footer-desc">Nepal's trusted online electronics store. Quality products, fast delivery.</p>
+            <div class="social-links">
+              <a href="#"><i class="fab fa-facebook-f"></i></a>
+              <a href="#"><i class="fab fa-instagram"></i></a>
+              <a href="#"><i class="fab fa-twitter"></i></a>
+            </div>
+          </div>
+          <div class="col-md-2 mb-4">
+            <div class="footer-h">Shop</div>
+            <ul class="footer-links">
+              <li><a href="/User/Products.aspx">All Products</a></li>
+              <li><a href="/User/Products.aspx?cat=smartphones">Smartphones</a></li>
+              <li><a href="/User/Products.aspx?cat=laptops">Laptops</a></li>
+              <li><a href="/User/Products.aspx?cat=audio">Audio</a></li>
+            </ul>
+          </div>
+          <div class="col-md-2 mb-4">
+            <div class="footer-h">Account</div>
+            <ul class="footer-links">
+              <li><a href="/User/Login.aspx">Login</a></li>
+              <li><a href="/User/Register.aspx">Register</a></li>
+              <li><a href="/User/Orders.aspx">My Orders</a></li>
+              <li><a href="/User/Wishlist.aspx">Wishlist</a></li>
+            </ul>
+          </div>
+          <div class="col-md-4 mb-4">
+            <div class="footer-h">We Accept</div>
+            <span class="pay-badge cod">COD</span><span class="pay-badge esewa">eSewa</span>
+            <div class="footer-h mt-3">Contact</div>
+            <p class="mb-1" style="font-size:13.5px"><i class="fas fa-map-marker-alt me-2"></i>Kathmandu, Nepal</p>
+            <p class="mb-1" style="font-size:13.5px"><i class="fas fa-phone me-2"></i>+977-01-4000000</p>
+          </div>
+        </div>
+        <hr class="footer-hr" />
+        <p class="text-center mb-0" style="font-size:13px;color:#6c757d">&copy; <%= DateTime.Now.Year %> ElectroMart. All rights reserved.</p>
+      </div>
+    </footer>
+
+    <%-- MOBILE BOTTOM NAV --%>
+    <nav class="mob-nav d-lg-none">
+      <a href="/Default.aspx" class="mob-nav-item"><i class="fas fa-home"></i><span>Home</span></a>
+      <a href="/User/Products.aspx" class="mob-nav-item"><i class="fas fa-th"></i><span>Shop</span></a>
+      <a href="/User/Cart.aspx" class="mob-nav-item"><i class="fas fa-shopping-cart"></i><span>Cart</span></a>
+      <a href="/User/Wishlist.aspx" class="mob-nav-item"><i class="fas fa-heart"></i><span>Wishlist</span></a>
+      <a href="/User/Profile.aspx" class="mob-nav-item"><i class="fas fa-user"></i><span>Account</span></a>
+    </nav>
+    
+    <asp:ContentPlaceHolder ID="cphScripts" runat="server" />
+</form>
+
+<%-- TOAST (outside the form is fine since it doesn't use server controls) --%>
+<div id="toast-wrap" class="toast-wrap"></div>
+
+<script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.3/dist/js/bootstrap.bundle.min.js"></script>
+<script src="https://code.jquery.com/jquery-3.7.1.min.js"></script>
+<script src="/Assets/js/app.js"></script>
+</body>
+</html>
