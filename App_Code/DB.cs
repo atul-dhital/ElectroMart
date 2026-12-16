@@ -10,7 +10,15 @@ namespace ElectroMart
     {
         private static string GetConn()
         {
-            return ConfigurationManager.ConnectionStrings["ElectroMartDB"].ConnectionString;
+            var connection = Environment.GetEnvironmentVariable("ELECTROMART_DB_CONNECTION_STRING");
+            if (String.IsNullOrWhiteSpace(connection))
+            {
+                var configured = ConfigurationManager.ConnectionStrings["ElectroMartDB"];
+                connection = configured == null ? null : configured.ConnectionString;
+            }
+            if (String.IsNullOrWhiteSpace(connection))
+                throw new ConfigurationErrorsException("ElectroMart database connection is not configured.");
+            return connection;
         }
 
         public static DataTable Query(string sql, params SqlParameter[] p)
