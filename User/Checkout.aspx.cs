@@ -60,9 +60,12 @@ namespace ElectroMart
 
         protected void btnOrder_Click(object sender, EventArgs e)
         {
-            _sub = ViewState["sub"] != null ? (decimal)ViewState["sub"] : 0;
-            _del = ViewState["del"] != null ? (decimal)ViewState["del"] : 0;
-            _tot = ViewState["tot"] != null ? (decimal)ViewState["tot"] : 0;
+            if (!Auth.IsUser) { Response.Redirect("/User/Login.aspx"); return; }
+            if (rbEsewa.Checked)
+            {
+                ShowErr("Online payment is temporarily unavailable. Select Cash on Delivery.");
+                return;
+            }
 
             string name  = txtName.Text.Trim();
             string phone = txtPhone.Text.Trim();
@@ -85,8 +88,14 @@ namespace ElectroMart
 
             if (cart.Rows.Count == 0) { Response.Redirect("/User/Cart.aspx"); return; }
 
+            _sub = 0;
+            foreach (DataRow row in cart.Rows)
+                _sub += Convert.ToDecimal(row["UnitPrice"]) * Convert.ToInt32(row["Quantity"]);
+            _del = Helpers.DeliveryFee(_sub);
+            _tot = _sub + _del;
+
             string code = Helpers.OrderCode();
-            string pm   = rbEsewa.Checked ? "eSewa" : "COD";
+            string pm = "COD";
 
             int orderId = DB.Insert(
                 "INSERT INTO Orders(UserID,OrderCode,Status,PaymentMethod,PaymentStatus," +
@@ -113,27 +122,7 @@ namespace ElectroMart
 
             DB.Execute("DELETE FROM Cart WHERE UserID=@u", DB.P("@u", uid));
 
-            if (pm == "eSewa")
-            {
-                string baseUrl = Request.Url.Scheme + "://" + Request.Url.Authority;
-                string su = baseUrl + "/User/EsewaSuccess.aspx?oid=" + orderId + "&code=" + code;
-                string fu = baseUrl + "/User/EsewaFail.aspx?oid=" + orderId;
-
-                // No string interpolation - use concatenation
-                string script =
-                    "document.getElementById('e_amt').value='" + _sub.ToString("F2") + "';" +
-                    "document.getElementById('e_tAmt').value='" + _tot.ToString("F2") + "';" +
-                    "document.getElementById('e_pid').value='" + code + "';" +
-                    "document.getElementById('e_su').value='" + su + "';" +
-                    "document.getElementById('e_fu').value='" + fu + "';" +
-                    "document.getElementById('esewaForm').submit();";
-
-                ScriptManager.RegisterStartupScript(this, GetType(), "esewa", script, true);
-            }
-            else
-            {
-                Response.Redirect("/User/OrderConfirm.aspx?id=" + orderId);
-            }
+            Response.Redirect("/User/OrderConfirm.aspx?id=" + orderId);
         }
 
         void ShowErr(string m)

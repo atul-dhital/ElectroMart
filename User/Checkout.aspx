@@ -31,10 +31,10 @@
           <i class="fas fa-money-bill-wave" style="font-size:22px;color:#ffc107"></i>
           <div><strong>Cash on Delivery</strong><p style="font-size:12px;color:#6c757d;margin:0">Pay when order arrives</p></div>
         </label>
-        <label class="pay-opt" onclick="document.getElementById('rbEsewa').checked=true;selectPay('esewa')">
-          <asp:RadioButton ID="rbEsewa" runat="server" GroupName="pay" ClientIDMode="Static" />
+        <label class="pay-opt">
+          <asp:RadioButton ID="rbEsewa" runat="server" Enabled="false" GroupName="pay" ClientIDMode="Static" />
           <div style="background:#60BB46;color:#fff;padding:4px 12px;border-radius:6px;font-weight:700;font-size:14px">eSewa</div>
-          <div><strong>eSewa</strong><p style="font-size:12px;color:#6c757d;margin:0">Pay online via eSewa wallet</p></div>
+          <div><strong>eSewa</strong><p style="font-size:12px;color:#6c757d;margin:0">Unavailable pending secure payment verification</p></div>
         </label>
         <asp:Button ID="btnOrder" runat="server" Text="Place Order" CssClass="btn-em w-100 mt-4" Style="padding:14px;font-size:16px;border:none" OnClick="btnOrder_Click" />
       </div>
@@ -66,17 +66,7 @@
     </div>
   </div>
 </div>
-<form id="esewaForm" action="https://uat.esewa.com.np/epay/main" method="POST" style="display:none">
-  <input type="hidden" name="amt"   id="e_amt" />
-  <input type="hidden" name="psc"   value="0" />
-  <input type="hidden" name="pdc"   value="0" />
-  <input type="hidden" name="txAmt" value="0" />
-  <input type="hidden" name="tAmt"  id="e_tAmt" />
-  <input type="hidden" name="pid"   id="e_pid" />
-  <input type="hidden" name="scd"   value="epay_payment" />
-  <input type="hidden" name="su"    id="e_su" />
-  <input type="hidden" name="fu"    id="e_fu" />
-</form>
+
 </asp:Content>
 <asp:Content ContentPlaceHolderID="cphScripts" runat="server">
 <script>
